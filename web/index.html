@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Lente 3D</title>
+<style>
+  body{margin:0;background:#000;height:600vh}
+  canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100svh;object-fit:contain}
+  p{position:fixed;left:0;right:0;bottom:24px;margin:0;text-align:center;color:#888;font:14px system-ui}
+</style>
+<canvas width="900" height="1600"></canvas><p>desliza</p>
+<script>
+  // Paso 3: el scroll elige qué foto se ve.
+  const N = 300, c = document.querySelector('canvas'), g = c.getContext('2d');
+  const fotos = Array.from({ length: N }, (_, i) => { const im = new Image(); im.src = `cuadros/${String(i).padStart(3, '0')}.webp`; return im; });
+  let actual = 0;
+  function pinta() {
+    const avance = scrollY / (document.body.scrollHeight - innerHeight);
+    actual += (avance * (N - 1) - actual) * 0.18; // sigue al dedo con un poco de inercia
+    const im = fotos[Math.round(actual)];
+    if (im.complete && im.naturalWidth) g.drawImage(im, 0, 0, c.width, c.height);
+    document.querySelector('p').style.opacity = avance > 0.02 ? 0 : 1;
+    requestAnimationFrame(pinta);
+  }
+  pinta();
+</script>
